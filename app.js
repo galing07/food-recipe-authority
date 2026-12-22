@@ -5,6 +5,6 @@ const q=document.querySelector('#search'),f=document.querySelector('#filter');fu
 if(!window.__ssI18nLoading&&!document.querySelector('script[src*="i18n.js"]')){
   window.__ssI18nLoading=1;
   const _s=document.createElement('script');
-  _s.src='/i18n.js?v=3';_s.defer=true;
+  _s.src='/i18n.js?v=4';_s.defer=true;
   document.head.appendChild(_s);
 }
