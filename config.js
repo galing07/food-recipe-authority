@@ -1,0 +1,1 @@
+window.SITE_CONFIG={ga4Id:"",gscVerification:"",adsterra:{header:"",inContent:"",footer:""}}; // Paste real GA4 ID, Search Console token, and Adsterra codes here. Empty = nothing loads (no mock ads).
