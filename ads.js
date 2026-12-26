@@ -1,6 +1,8 @@
-// Adsterra loader: consent-gated + anti-bot-gated, lazy, staggered.
-// Loads only real codes from config.js. Fail-closed: if antibot.js is missing
-// or the visitor looks like a bot/crawler, no ad code loads (content unaffected).
+// Adsterra loader: consent-gated + anti-bot-gated + Turnstile-gated (when a
+// Site Key is configured), lazy, staggered. Loads only real codes from
+// config.js. Fail-closed: if antibot.js is missing, the visitor looks like a
+// bot/crawler, or Turnstile is configured but not verified, no ad code loads
+// (content unaffected). Empty turnstile.siteKey keeps consent+antibot only.
 (function () {
   "use strict";
   var c = (window.SITE_CONFIG || {}).adsterra || {};
@@ -32,6 +34,15 @@
     if (!window.SS_ANTIBOT) return;
     window.SS_ANTIBOT.whenHuman(function () {
       if (loaded || !consent()) return;
+      var siteKey = (((window.SITE_CONFIG || {}).turnstile || {}).siteKey || "").trim();
+      if (siteKey) {
+        if (!window.SS_TURNSTILE) return; // configured but gate missing: fail-closed
+        window.SS_TURNSTILE.whenVerified(mountAll);
+      } else mountAll();
+    });
+  }
+  function mountAll() {
+      if (loaded || !consent()) return;
       loaded = true;
       var used = {};
       var slots = [].slice.call(document.querySelectorAll("[data-adsterra]"));
@@ -52,7 +63,6 @@
       if (c.socialBar && /\/(recipes|categories|guides)\//.test(location.pathname) && capOk("socialBar")) {
         setTimeout(function () { inject(document.body, c.socialBar); }, 1500);
       }
-    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load); else load();
   document.addEventListener("ss-consent", load);

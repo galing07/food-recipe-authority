@@ -2,7 +2,8 @@
 // Content is NEVER blocked: search/AI crawlers and all visitors can read every
 // page (SEO/GEO safe). This only decides whether Adsterra code may load, so
 // bots/headless browsers do not create invalid ad impressions.
-// No Turnstile: add only if Sabira provides a Turnstile site key for this domain.
+// Turnstile (turnstile.js) runs after this human gate, ads only, once a Site
+// Key for this domain is configured; crawlers/bots never reach it.
 (function () {
   "use strict";
   var ua = navigator.userAgent || "";
